@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="YLIULING 的个人主页，记录作品、笔记和常用链接。">
+  <meta name="theme-color" content="#101814">
+  <title>YLIULING · 个人主页</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101814;
+      --text: #f3f4ea;
+      --muted: #b3c1b5;
+      --rule: #37453c;
+      --accent: #d1f684;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--text);
+    }
+
+    .page {
+      width: min(100% - 5rem, 72rem);
+      min-height: 100vh;
+      min-height: 100svh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+      flex-wrap: wrap;
+      padding-block: 1.5rem;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .wordmark {
+      font-family: system-ui, sans-serif;
+      font-size: 0.875rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+    }
+
+    .site-address {
+      color: var(--muted);
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+      align-items: center;
+      flex: 1;
+      gap: clamp(2.25rem, 7vw, 6.5rem);
+      padding-block: clamp(3rem, 9vh, 6.5rem);
+    }
+
+    .heading {
+      margin: 0;
+      font-size: clamp(3.4rem, 7vw, 6.75rem);
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      overflow-wrap: anywhere;
+    }
+
+    .heading-mark {
+      color: var(--accent);
+    }
+
+    .intro {
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.65vw, 1.25rem);
+      line-height: 1.9;
+      text-wrap: pretty;
+    }
+
+    .art {
+      display: grid;
+      place-items: center;
+      position: relative;
+      isolation: isolate;
+      aspect-ratio: 1 / 1.05;
+      overflow: hidden;
+      background: #1b3023;
+      background-image:
+        linear-gradient(135deg, #1b302350, #111b15b0),
+        repeating-linear-gradient(0deg, transparent 0 2.4rem, #e5f5d416 2.4rem calc(2.4rem + 1px)),
+        repeating-linear-gradient(90deg, transparent 0 2.4rem, #e5f5d416 2.4rem calc(2.4rem + 1px));
+      border: 1px solid #425849;
+      border-radius: 0.35rem;
+    }
+
+    .art::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 77%;
+      aspect-ratio: 1;
+      background: radial-gradient(circle, #a2cb5c42, #a2cb5c00 68%);
+      transform: translate(12%, 4%);
+    }
+
+    .rings {
+      width: 65%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      transform: skewY(-13deg) scaleY(0.78);
+    }
+
+    .ring {
+      grid-area: 1 / 1;
+      width: var(--size);
+      aspect-ratio: 1;
+      border: 1px solid #d3f48e;
+      border-radius: 50%;
+      opacity: var(--opacity, 1);
+      transform: translateX(var(--drift, 0));
+    }
+
+    .ring:nth-child(1) { --size: 100%; --opacity: 0.25; --drift: -13%; }
+    .ring:nth-child(2) { --size: 93%; --opacity: 0.36; --drift: -10%; }
+    .ring:nth-child(3) { --size: 86%; --opacity: 0.47; --drift: -7%; }
+    .ring:nth-child(4) { --size: 79%; --opacity: 0.58; --drift: -4%; }
+    .ring:nth-child(5) { --size: 72%; --opacity: 0.69; }
+    .ring:nth-child(6) { --size: 65%; --opacity: 0.80; --drift: 4%; }
+    .ring:nth-child(7) { --size: 58%; --opacity: 0.90; --drift: 8%; }
+    .ring:nth-child(8) { --size: 51%; --drift: 13%; }
+    .ring:nth-child(9) { --size: 44%; --drift: 19%; }
+
+    .ring:last-child {
+      background: radial-gradient(ellipse at 64% 36%, #d1f68483, #8cb95413 58%, transparent 76%);
+    }
+
+    @media (max-width: 48rem) {
+      .page {
+        width: calc(100% - 3rem);
+      }
+
+      .main {
+        grid-template-columns: minmax(0, 1fr);
+        align-content: center;
+        padding-block: 3rem;
+      }
+
+      .heading {
+        font-size: clamp(2.55rem, 10vw, 4.75rem);
+      }
+
+      .intro {
+        margin-top: 1rem;
+      }
+
+      .art {
+        aspect-ratio: 1.25;
+      }
+    }
+
+    @media (max-width: 22rem) {
+      .page {
+        width: calc(100% - 2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <span class="wordmark">YLIULING</span>
+      <span class="site-address">yliuling.cn</span>
+    </header>
+
+    <main class="main">
+      <div>
+        <h1 class="heading">欢迎来访<span class="heading-mark">。</span></h1>
+        <p class="intro">这里是我的个人主页，<br>用来整理作品、笔记和常用链接。</p>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="rings">
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
